@@ -1,1 +1,25 @@
-GTOC Forum 是由社区成员牵头发起的线上技术交流论坛，不定期开展技术分享会。本仓库用于存档会议资料。社区成员如果有感兴趣或者想要申报议题，可以通过本仓库的 issues 页面发起申请。
+# GTOC Forum
+
+格维开源社区的线上技术论坛。2026 年议题通过邮件申报，投稿格式与往届资料见[论坛首页](https://forum.gevico.online/)。日常议题讨论可以在 [GitHub Issues](https://github.com/gevico/gtoc-forum/issues) 发起。
+
+## 本地生成
+
+在 Python 3.10 或更高版本的虚拟环境中执行以下命令，随后打开根目录的 `index.html`。
+
+```sh
+python -m pip install -r requirements.txt
+python generate.py
+```
+
+本届论坛信息、征集方向和投稿模板保存在 `docs/2026/forum.json`。会议资料按 `docs/年份/方向/index.md` 维护，年份目录的 `index.md` 决定展示顺序。有内容的分类会自动出现在资料区。
+
+页面使用格维开源社区的[官方标识](https://github.com/gevico/logos)，许可为 Apache-2.0。
+
+<details>
+<summary>2026 年主视觉制作说明</summary>
+
+[处理器分层图](assets/processor-2026.webp) 使用内置 ImageGen 生成，已转换为 WebP。生成时使用的提示词如下。
+
+> Dark navy studio, three floating layers of an AI processor in an exploded isometric view. A glass logic die etched with an intricate silicon floorplan, a vivid cobalt substrate and a silver contact grid. The upper left edge dissolves into a fine ice-blue simulation wireframe. Restrained cyan rim lighting, macro product photography, precise material detail. Center the complete sculpture in a 4:3 frame with dark breathing room on all sides. No text, labels or logos.
+
+</details>
