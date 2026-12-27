@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python generate.py
 ```
 
-本届论坛信息、征集方向和投稿模板保存在 `docs/2026/forum.json`。会议资料按 `docs/年份/方向/index.md` 维护，年份目录的 `index.md` 决定展示顺序。有内容的分类会自动出现在资料区。
+本届论坛信息、征集方向和投稿模板保存在 `docs/2026/forum.json`。会议资料按 `docs/年份/方向/index.md` 维护，年份目录的 `index.md` 决定展示顺序，有内容的分类会自动出现在资料区；完整演讲博客文章存放在 `docs/年份/blog/`，运行 `python generate.py` 时会自动生成首页 `index.html` 与 `blog/年份/` 静态文章页。
 
 页面使用格维开源社区的[官方标识](https://github.com/gevico/logos)，许可为 Apache-2.0。
 

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071221">
+  <title>{{ post.title }} · {{ event.name }} {{ post.year }}</title>
+  <meta name="description" content="{{ post.digest }}">
+  <link rel="icon" href="../../assets/gevico.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/forum.css">
+</head>
+<body>
+  <a class="skip-link" href="#article-main">跳至文章正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html" aria-label="GTOC Forum 首页">
+        <img src="../../assets/gevico.svg" width="40" height="40" alt="">GEVICO
+      </a>
+      <nav id="site-nav" aria-label="论坛导航">
+        <a href="../../index.html#forum-archive">会议资料</a>
+        <a href="index.html">{{ post.year }} 博客</a>
+        <a href="https://space.bilibili.com/483048140/lists/6433029?type=season" target="_blank" rel="noopener noreferrer">B 站回放</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="article-main">
+    <section class="article-hero">
+      <div class="wrap article-wrap">
+        <p class="article-breadcrumb">
+          <a href="../../index.html">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html">{{ event.name }} {{ post.year }} 博客</a>
+          {% if post.category %}
+          <span aria-hidden="true">/</span>
+          <span>{{ post.category }}</span>
+          {% endif %}
+        </p>
+        <h1 class="article-title">{{ post.title }}</h1>
+        <p class="article-meta">
+          <span>主讲人：{{ post.speaker }}</span>
+          <span><time datetime="{{ post.date }}">{{ post.date }}</time></span>
+          <span>议题 {{ post.num }}</span>
+        </p>
+        {% if post.bili_url %}
+        <div class="article-actions">
+          <a class="action" href="{{ post.bili_url }}" target="_blank" rel="noopener noreferrer">观看 B 站视频回放 <span aria-hidden="true">↗</span></a>
+          <a class="action-secondary" href="index.html">返回 {{ post.year }} 博客目录</a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <article class="wrap article-wrap article-body">
+      {{ post.content }}
+
+      <aside class="article-sources">
+        <h2>参考链接</h2>
+        <ul>
+          <li>{{ event.name }} {{ post.year }}：《{{ post.orig_title }}》（{{ post.speaker }}）</li>
+          {% if post.bili_url %}
+          <li>B 站完整视频回放：<a href="{{ post.bili_url }}" target="_blank" rel="noopener noreferrer">{{ post.bili_url }}</a></li>
+          {% endif %}
+          <li>格维开源社区（GTOC）技术交流 QQ 群：1001220381</li>
+        </ul>
+      </aside>
+
+      <nav class="article-pager" aria-label="上下篇博客">
+        <div>
+          {% if prev_post %}
+          <span class="pager-label">上一篇</span>
+          <a href="{{ prev_post.slug }}.html">← {{ prev_post.title }}</a>
+          {% endif %}
+        </div>
+        <div class="pager-next">
+          {% if next_post %}
+          <span class="pager-label">下一篇</span>
+          <a href="{{ next_post.slug }}.html">{{ next_post.title }} →</a>
+          {% endif %}
+        </div>
+      </nav>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="https://gevico.online/">© {{ day.year }} 格维开源社区</a>
+      <nav aria-label="社区链接">
+        <a href="https://github.com/gevico/gtoc-forum">论坛仓库</a>
+        <a href="https://github.com/gevico/gtoc-forum/issues">论坛讨论</a>
+        <a href="https://github.com/gevico">GitHub</a>
+        <a href="https://space.bilibili.com/483048140/lists/6433029?type=season">Bilibili</a>
+        <a href="https://qm.qq.com/q/jIXYyZkQqQ">QQ 群</a>
+        <a href="https://t.me/gevico_channel">Telegram</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
