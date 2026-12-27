@@ -1,3 +1,0 @@
-beautifulsoup4>=4.12
-Jinja2>=3.1
-Markdown>=3.5

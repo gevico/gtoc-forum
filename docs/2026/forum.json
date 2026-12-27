@@ -1,5 +1,6 @@
 {
   "name": "GTOC Forum",
+  "cover_image": "assets/processor-2026.webp",
   "date": "2026-12-26",
   "start": "14:00",
   "end": "18:00",
@@ -7,7 +8,7 @@
   "talks": "6–8",
   "minutes": 20,
   "qa_minutes": 5,
-  "theme": "在 Agent 浪潮中，重新审视\n系统仿真与基础软件的这一年。",
+  "theme": "在 Agent 浪潮中，\n重新审视\n系统仿真\n与基础软件\n的这一年。",
   "tracks": [
     {
       "title": "底层引擎与基础软件",

@@ -9,7 +9,6 @@ const template = [
 ].join("\r\n");
 let resetFeedback;
 
-copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   clearTimeout(resetFeedback);
   try {
@@ -31,3 +30,4 @@ copyButton.addEventListener("click", async () => {
     statusMessage.textContent = "";
   }, 3000);
 });
+document.documentElement.classList.add("has-copy-template");

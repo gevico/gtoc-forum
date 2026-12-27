@@ -1,2 +1,7 @@
 /index.html
 /blog/
+node_modules/
+/frontend/.data/
+/frontend/.nuxt/
+/frontend/.output/
+/frontend/dist

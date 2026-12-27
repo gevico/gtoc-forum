@@ -1,0 +1,12 @@
+{
+  "name": "gtoc-forum",
+  "private": true,
+  "workspaces": ["frontend"],
+  "engines": { "node": "^22.22.3 || ^24.15.0 || >=26.0.0" },
+  "scripts": {
+    "dev": "npm run dev --workspace ./frontend",
+    "build": "npm run build --workspace ./frontend",
+    "typecheck": "npm run typecheck --workspace ./frontend",
+    "check:output": "npm run check:output --workspace ./frontend"
+  }
+}
