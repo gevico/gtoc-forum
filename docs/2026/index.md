@@ -1,9 +1,11 @@
 # 2026
 
-GTOC Forum 2026 将于 12 月 26 日（周六）14:00–18:00 通过腾讯会议直播。[论坛首页](https://forum.gevico.online/)提供征集方向和投稿指南。
+GTOC Forum 2026 已于 12 月 26 日（周六）线上举办。以下收录全部公开分享的文字博客整理与 B 站视频回放，完整博客目录见 [2026 博客合集](blog/2026/index.html)。
 
 ## 会议资料目录
 
-- [AI Infra](ai-infra)
+- [开场与社区回顾](opening)
+- [内核与固件安全](kernel)
+- [QEMU / 仿真与跨架构](qemu)
+- [AI Infra 与智能体工程](ai-infra)
 - [Compiler](compiler)
-- [QEMU/KVM](qemu)

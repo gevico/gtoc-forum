@@ -19,9 +19,12 @@
         <img src="assets/gevico.svg" width="40" height="40" alt="">GEVICO
       </a>
       <nav id="site-nav" aria-label="论坛导航">
-        <a href="#topics">征集方向</a>
+        <a href="#forum-archive">会议资料</a>
+        {% if posts_2026 %}
+        <a href="blog/2026/index.html">2026 博客</a>
+        {% endif %}
+        <a href="#topics">技术方向</a>
         <a href="#submit">投稿</a>
-        <a href="#forum-archive">往届资料</a>
       </nav>
     </div>
   </header>
@@ -36,17 +39,51 @@
           <p class="event-facts">
             <time datetime="{{ day }}">{{ day.month }} 月 {{ day.day }} 日（周{{ weekday }}）</time>
             <span>{{ event.start }}–{{ event.end }} 北京时间</span>
-            <span>{{ event.platform }}直播</span>
+            <span>{{ event.platform }} · 回放与博客已上线</span>
           </p>
-          <a class="action" href="#submit">申报议题 <span aria-hidden="true">→</span></a>
+          <div class="hero-actions">
+            {% if posts_2026 %}
+            <a class="action" href="blog/2026/index.html">阅读 2026 博客文章 <span aria-hidden="true">→</span></a>
+            <a class="action-secondary" href="https://space.bilibili.com/483048140/lists/6433029?type=season" target="_blank" rel="noopener noreferrer">观看 B 站回放 <span aria-hidden="true">↗</span></a>
+            {% else %}
+            <a class="action" href="#submit">申报议题 <span aria-hidden="true">→</span></a>
+            {% endif %}
+          </div>
         </div>
       </div>
     </section>
 
     <div class="wrap content">
+      <section class="split" id="forum-archive" aria-labelledby="archive-title">
+        <div>
+          <h2 id="archive-title">会议资料</h2>
+          <div class="archive-links">
+            {% if posts_2026 %}
+            <a class="replays" href="blog/2026/index.html">浏览 2026 博客合集 <span aria-hidden="true">→</span></a>
+            {% endif %}
+            <a class="replays" href="https://space.bilibili.com/483048140/lists/6433029?type=season" target="_blank" rel="noopener noreferrer">观看 B 站回放 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div>
+          {% for edition in archive %}
+          <section class="archive-edition" id="archive-{{ edition.year }}">
+            <h3>{{ edition.title }}{% if edition.talk_count %}<small>{{ edition.talk_count }} 个议题</small>{% endif %}</h3>
+            {% for group in edition.groups %}
+            <details class="archive-group"{% if edition.year == '2026' %} open{% endif %}>
+              <summary>{{ group.title }}</summary>
+              <div class="archive-content">{{ group.content }}</div>
+            </details>
+            {% endfor %}
+          </section>
+          {% else %}
+          <p>会议资料将在分享结束后收录。</p>
+          {% endfor %}
+        </div>
+      </section>
+
       <section id="topics" aria-labelledby="topics-title">
-        <h2 id="topics-title">议题征集</h2>
-        <p class="section-note">本届拟选 {{ event.talks }} 个议题，每场 {{ event.minutes }} 分钟，含约 {{ event.qa_minutes }} 分钟问答。</p>
+        <h2 id="topics-title">技术方向</h2>
+        <p class="section-note">论坛聚焦底层基础软件、系统仿真与前沿硬件交叉方向，每场分享 {{ event.minutes }} 分钟，含约 {{ event.qa_minutes }} 分钟问答。</p>
         <div class="tracks">
           {% for track in event.tracks %}
           <section class="track">
@@ -80,28 +117,6 @@
             </dl>
           </details>
           <p id="copy-status" class="sr-only" role="status"></p>
-        </div>
-      </section>
-
-      <section class="split" id="forum-archive" aria-labelledby="archive-title">
-        <div>
-          <h2 id="archive-title">往届资料</h2>
-          <a class="replays" href="https://space.bilibili.com/483048140/lists/6433029?type=season">观看回放 <span aria-hidden="true">↗</span></a>
-        </div>
-        <div>
-          {% for edition in archive %}
-          <section class="archive-edition" id="archive-{{ edition.year }}">
-            <h3>{{ edition.title }}{% if edition.talk_count %}<small>{{ edition.talk_count }} 个议题</small>{% endif %}</h3>
-            {% for group in edition.groups %}
-            <details class="archive-group">
-              <summary>{{ group.title }}</summary>
-              <div class="archive-content">{{ group.content }}</div>
-            </details>
-            {% endfor %}
-          </section>
-          {% else %}
-          <p>会议资料将在分享结束后收录。</p>
-          {% endfor %}
         </div>
       </section>
     </div>
